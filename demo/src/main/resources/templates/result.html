@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <h1>Результат вычисления</h1>
+
+    <div class="container">
+        <div th:if="${error != null}" class="error">
+            <p th:text="${error}"></p>
+        </div>
+
+        <div th:if="${error == null}">
+            <div class="info">
+                <p th:text="${num1} + ' ' + ${operation} + ' ' + ${num2}"></p>
+            </div>
+            <div class="result">
+                <p th:text="'Результат: ' + ${#numbers.formatDecimal(result, 1, 2)}"></p>
+            </div>
+        </div>
+
+        <a href="/home" class="back-link">Вернуться к калькулятору</a>
+    </div>
+</body>
+</html>

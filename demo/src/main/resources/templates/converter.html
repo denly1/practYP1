@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <h1>Конвертер валют</h1>
+    
+    <div class="nav">
+        <a href="/home">Калькулятор</a>
+    </div>
+    
+    <div class="container">
+        <form method="get" action="/home/converter">
+            <label>Из валюты:</label>
+            <select name="val1" required>
+                <option value="">-- Выберите валюту --</option>
+                <option value="RUB" th:selected="${val1 == 'RUB'}">RUB - Российский рубль</option>
+                <option value="USD" th:selected="${val1 == 'USD'}">USD - Доллар США</option>
+                <option value="EUR" th:selected="${val1 == 'EUR'}">EUR - Евро</option>
+                <option value="GBP" th:selected="${val1 == 'GBP'}">GBP - Фунт стерлингов</option>
+            </select>
+
+            <label>В валюту:</label>
+            <select name="val2" required>
+                <option value="">-- Выберите валюту --</option>
+                <option value="RUB" th:selected="${val2 == 'RUB'}">RUB - Российский рубль</option>
+                <option value="USD" th:selected="${val2 == 'USD'}">USD - Доллар США</option>
+                <option value="EUR" th:selected="${val2 == 'EUR'}">EUR - Евро</option>
+                <option value="GBP" th:selected="${val2 == 'GBP'}">GBP - Фунт стерлингов</option>
+            </select>
+
+            <label>Сумма:</label>
+            <input type="number" name="amount" step="0.01" min="0" th:value="${amount}" required>
+
+            <button type="submit">Конвертировать</button>
+        </form>
+        
+        <div th:if="${result != null and result > 0}" class="result">
+            <p th:text="${#numbers.formatDecimal(amount, 1, 2)} + ' ' + ${val1} + ' = ' + ${#numbers.formatDecimal(result, 1, 2)} + ' ' + ${val2}"></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <h1>Калькулятор</h1>
+    
+    <div class="nav">
+        <a href="/home/converter">Конвертер валют</a>
+    </div>
+
+    <div class="container">
+        <form method="post" action="/home">
+            <label>Первое число:</label>
+            <input type="number" name="num1" step="any" required>
+
+            <label>Второе число:</label>
+            <input type="number" name="num2" step="any" required>
+
+            <label>Операция:</label>
+            <select name="operation" required>
+                <option value="add">Сложение</option>
+                <option value="subtract">Вычитание</option>
+                <option value="multiply">Умножение</option>
+                <option value="divide">Деление</option>
+            </select>
+
+            <button type="submit">Вычислить</button>
+        </form>
+    </div>
+</body>
+</html>
